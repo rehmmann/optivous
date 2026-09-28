@@ -7,6 +7,7 @@ import MarketingFunnelCase from "./MarketingFunnelCase";
 import HelpCareAICase from "./HelpCareAICase";
 import ElateStaffingCase from "./ElateStaffingCase";
 import VentionCase from "./VentionCase";
+import CrawfordThomasCase from "./CrawfordThomasCase";
 
 function CaseStudyContent() {
   const searchParams = useSearchParams();
@@ -30,6 +31,10 @@ function CaseStudyContent() {
 
   if (caseType === "vention") {
     return <VentionCase />;
+  }
+
+  if (caseType === "crawford-thomas") {
+    return <CrawfordThomasCase />;
   }
 
   return null;

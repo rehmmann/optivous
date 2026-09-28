@@ -25,6 +25,13 @@ const recentWork = [
     result: "+$85K in additional revenue in one quarter",
     href: "/casestudies?case=vention",
   },
+  {
+    issue: "Issue 04",
+    title: "Transforming Skepticism into Success",
+    client: "Crawford Thomas Recruiting",
+    result: "+$100K in additional revenue, 39 new placements",
+    href: "/casestudies?case=crawford-thomas",
+  },
 ];
 
 export default function Home() {

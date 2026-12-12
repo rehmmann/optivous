@@ -1,6 +1,25 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ClientLogo from "@/components/ClientLogo";
+
+function IndexList({ items }: { items: string[] }) {
+  return (
+    <ul>
+      {items.map((item, index) => (
+        <li
+          key={index}
+          className="flex gap-6 py-4 border-t border-stone-200 first:border-t-0"
+        >
+          <span className="font-mono text-sm text-stone-400 tabular-nums pt-0.5 flex-shrink-0">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="text-lg text-stone-700 leading-relaxed">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function ElateStaffingCase() {
   return (
@@ -9,168 +28,96 @@ export default function ElateStaffingCase() {
       <article className="pt-16 bg-ivory">
         {/* Hero Section */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 border-b border-stone-200">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-ink mb-4 leading-tight">
-            Elevating Recruitment Efficiency through Sales Systems
-          </h1>
-          <p className="text-xl text-stone-600 font-light">
-            Client: Elate Staffing Solutions Ltd.
-          </p>
+          <div className="flex items-center gap-4 mb-8 flex-wrap">
+            <ClientLogo slug="elate-staffing" name="Elate Staffing Solutions Ltd." size="lg" />
+            <span className="h-px flex-1 bg-stone-200 hidden sm:block"></span>
+            <span className="text-xs font-mono tracking-widest text-navy-600 uppercase border border-navy-600/30 px-2 py-1">
+              Recruitment
+            </span>
+          </div>
+          <div className="flex items-baseline gap-4 flex-wrap mb-10">
+            <span className="font-serif text-5xl md:text-6xl font-bold text-navy-600">22</span>
+            <span className="text-lg text-stone-600 font-mono">placements in 55 days</span>
+          </div>
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-stone-200 pt-8">
+            <div>
+              <dt className="text-xs font-mono uppercase tracking-widest text-stone-600 mb-2">Who they are</dt>
+              <dd className="text-stone-700 leading-relaxed">A UK recruitment agency across Industrial, Technical &amp; Engineering, and Commercial sectors.</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-mono uppercase tracking-widest text-stone-600 mb-2">Before</dt>
+              <dd className="text-stone-700 leading-relaxed">Manual lead generation and inconsistent qualification slowed outreach to HR and hiring managers.</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-mono uppercase tracking-widest text-stone-600 mb-2">Result</dt>
+              <dd className="text-stone-700 leading-relaxed">22 placements in 55 days, lead conversion up 50%, response times cut from days to hours.</dd>
+            </div>
+          </dl>
         </div>
 
         {/* Content */}
         <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="space-y-12">
+          <div className="space-y-16">
             <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">
-                Client Background
-              </h2>
-              <p className="text-lg text-stone-700 leading-relaxed">
-                Elate Staffing Solutions Ltd. is a UK-based recruitment agency specializing in Industrial,
-                Technical &amp; Engineering, and Commercial sectors. Their target audience includes HR Managers
-                and Hiring Managers, with a focus on delivering top talent to meet the unique demands of their
-                clients.
+              <h2 className="font-serif text-3xl font-bold text-ink mb-6">The Situation</h2>
+              <p className="text-lg text-stone-700 leading-relaxed mb-8">
+                Elate&apos;s recruiters were good at their jobs but buried in manual work — sourcing,
+                qualifying, and following up by hand across Industrial, Technical &amp; Engineering, and
+                Commercial accounts. The bottleneck wasn&apos;t talent. It was throughput.
               </p>
+              <IndexList
+                items={[
+                  "Manual sourcing and outreach slowed response time to potential clients and candidates.",
+                  "Inconsistent lead qualification let strong opportunities slip through the cracks.",
+                  "No scalable way to reach HR and hiring managers across their target sectors.",
+                ]}
+              />
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">
-                Challenges
-              </h2>
-              <ul className="space-y-4">
-                {[
-                  "Manual Processes: Elate Staffing faced significant inefficiencies in their lead generation and outreach processes, which were largely manual. This slowed down their ability to respond to potential clients and candidates quickly.",
-                  "Lead Qualification: The traditional method of lead qualification was inconsistent, leading to missed opportunities and underperforming outreach campaigns.",
-                  "Client Outreach: The company needed a more efficient and scalable way to reach HR Managers and Hiring Managers in their target sectors.",
-                ].map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start text-lg text-stone-700"
-                  >
-                    <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-navy-100 text-navy-700 mr-4 mt-1 text-sm">
-                      {index + 1}
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">
-                Objective
-              </h2>
-              <p className="text-lg text-stone-700 leading-relaxed">
-                To streamline Elate Staffing&apos;s lead generation process, improve client outreach, and
-                enhance their lead qualification system to increase business opportunities and conversions.
+              <h2 className="font-serif text-3xl font-bold text-ink mb-6">The Approach</h2>
+              <p className="text-lg text-stone-700 leading-relaxed mb-8">
+                Rather than hiring more recruiters, the fix was systems: automate sourcing and outreach so
+                the existing team could spend its time closing, not prospecting.
               </p>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">
-                Solution
-              </h2>
               <div className="space-y-6 text-lg text-stone-700 leading-relaxed">
                 <p>
-                  <span className="text-ink font-semibold">Lead Scraping &amp; Automation Integration.</span>{" "}
-                  Leveraging advanced lead scraping tools, I implemented an automated process to collect leads
-                  of HR Managers, Hiring Managers, and decision-makers in the Industrial, Technical,
-                  Engineering, and Commercial sectors. These leads were gathered from reliable sources such as
-                  LinkedIn and Apollo, ensuring data accuracy and relevance.
+                  <span className="text-ink font-semibold">Automated lead sourcing.</span> Verified
+                  contact data for HR and hiring managers across Elate&apos;s target sectors, pulled
+                  directly from LinkedIn and Apollo rather than hand-built lists.
                 </p>
                 <p>
-                  <span className="text-ink font-semibold">Outreach Campaigns.</span> Using Instantly and a
-                  high ticket sales system that scrapes job postings, we designed automated cold outreach
-                  campaigns that allowed Elate Staffing to send highly personalized messages at scale. These
-                  campaigns were set to run on weekdays (7:00 am – 7:00 pm), maximizing reach and engagement
-                  during optimal hours. Each outreach message was customized to target the specific pain
-                  points and needs of HR Managers and Hiring Managers, driving interest in Elate Staffing&apos;s
-                  recruitment services.
+                  <span className="text-ink font-semibold">Scaled, personalized outreach.</span> Cold
+                  email campaigns running on a fixed weekday schedule, each message tailored to the
+                  specific pain points of HR and hiring managers rather than a generic recruiting pitch.
                 </p>
                 <p>
-                  <span className="text-ink font-semibold">Email Deliverability Optimization.</span> To
-                  ensure high open and click-through rates, we implemented a comprehensive email
-                  authentication strategy, including SPF, DKIM, and DMARC. This significantly boosted email
-                  deliverability, reducing the risk of messages being marked as spam and improving engagement
-                  with prospects.
+                  <span className="text-ink font-semibold">Deliverability engineering.</span> Full SPF,
+                  DKIM, and DMARC setup so outreach actually landed in inboxes instead of spam folders —
+                  the kind of detail that silently kills most cold-outreach systems.
                 </p>
                 <p>
-                  <span className="text-ink font-semibold">Lead Management in ClickUp.</span> A streamlined
-                  process was set up within ClickUp to manage leads and track the progression of each lead
-                  through various stages. Custom fields such as &lsquo;Interested,&rsquo; &lsquo;Not
-                  Interested,&rsquo; and &lsquo;Intake&rsquo; were used to categorize and prioritize leads.
-                  Automated notifications were set up to alert the team of new responses, enabling a faster
-                  follow-up process.
+                  <span className="text-ink font-semibold">A lead pipeline with memory.</span> Every lead
+                  tracked in ClickUp through clear stages — interested, not interested, intake — with
+                  automated alerts so no response sat unanswered.
                 </p>
               </div>
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">Results</h2>
-              <ul className="space-y-4">
-                {[
-                  "Increased Lead Conversion: Through automation, Elate Staffing was able to engage more leads in less time. The targeted outreach resulted in a 50% increase in lead conversions compared to the previous manual process.",
-                  "Reduced Response Time: The automated lead qualification and follow-up process reduced response times from days to mere hours, allowing Elate Staffing to build stronger relationships with clients and candidates.",
-                  "Scalability & Efficiency: By automating lead scraping, outreach, and lead management, Elate Staffing was able to scale their recruitment efforts without significantly increasing manpower.",
-                  "Revenue Growth: With a higher volume of qualified leads and faster engagement, Elate Staffing saw a notable increase in revenue and expanded their client base.",
-                  "Placement Success: Over the course of 55 days, Elate Staffing successfully made 22 placements, surpassing initial targets and demonstrating the effectiveness of the automated system.",
-                ].map((result, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start text-lg text-stone-700"
-                  >
-                    <span className="text-navy-700 mr-4 flex-shrink-0 mt-1">
-                      <svg
-                        className="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                    </span>
-                    {result}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">
-                Conclusion
-              </h2>
-              <p className="text-lg text-stone-700 leading-relaxed">
-                By implementing a fully automated lead generation and outreach system, Elate Staffing
-                Solutions Ltd. was able to overcome operational bottlenecks, improve lead qualification, and
-                achieve higher engagement with their target audience. The integration of automation not only
-                streamlined their internal processes but also drove significant growth in client acquisition
-                and revenue.
+              <h2 className="font-serif text-3xl font-bold text-ink mb-6">The Outcome</h2>
+              <IndexList
+                items={[
+                  "22 placements in 55 days, ahead of the original target.",
+                  "Lead conversion up 50% against the prior manual process.",
+                  "Response time cut from days to hours, before competitors could reach the same candidates.",
+                  "The recruiting team scaled output without adding headcount.",
+                ]}
+              />
+              <p className="text-lg text-stone-700 leading-relaxed mt-8">
+                None of this required Elate to hire more recruiters — it required the manual bottleneck to
+                disappear so the recruiters they already had could do what they do best.
               </p>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-3xl font-bold text-ink mb-6">
-                Key Takeaways
-              </h2>
-              <ul className="space-y-4">
-                {[
-                  "Automation can significantly enhance lead generation, qualification, and client outreach, particularly for industries with high-touch recruitment needs.",
-                  "Personalized, automated outreach helps to engage prospects more effectively while reducing the manual effort involved.",
-                  "Email deliverability is a critical factor in the success of outreach campaigns, and proper email authentication strategies are essential for maintaining a high engagement rate.",
-                ].map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start text-lg text-stone-700"
-                  >
-                    <span className="text-navy-700 mt-0.5 mr-4 flex-shrink-0">→</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </section>
           </div>
 

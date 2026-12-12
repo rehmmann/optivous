@@ -8,6 +8,8 @@ import HelpCareAICase from "./HelpCareAICase";
 import ElateStaffingCase from "./ElateStaffingCase";
 import VentionCase from "./VentionCase";
 import CrawfordThomasCase from "./CrawfordThomasCase";
+import RegentPeakCase from "./RegentPeakCase";
+import ConnectGroupCase from "./ConnectGroupCase";
 
 function CaseStudyContent() {
   const searchParams = useSearchParams();
@@ -35,6 +37,14 @@ function CaseStudyContent() {
 
   if (caseType === "crawford-thomas") {
     return <CrawfordThomasCase />;
+  }
+
+  if (caseType === "regent-peak") {
+    return <RegentPeakCase />;
+  }
+
+  if (caseType === "connect-group") {
+    return <ConnectGroupCase />;
   }
 
   return null;

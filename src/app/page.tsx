@@ -2,35 +2,68 @@ import Link from "next/link";
 import ServicesOverview from "@/components/ServicesOverview";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ClientLogo from "@/components/ClientLogo";
 
 const recentWork = [
   {
     issue: "Issue 01",
-    title: "Securing 4 Key Healthcare Dream Clients",
+    slug: "helpcare-ai",
+    category: "Healthcare AI",
+    stat: "4",
+    statLabel: "enterprise deals secured",
     client: "HelpCare AI",
-    result: "4 enterprise healthcare deals secured",
+    description: "Securing key healthcare dream clients",
     href: "/casestudies?case=helpcare-ai",
   },
   {
     issue: "Issue 02",
-    title: "Elevating Recruitment Efficiency through Sales Systems",
+    slug: "elate-staffing",
+    category: "Recruitment",
+    stat: "22",
+    statLabel: "placements in 55 days",
     client: "Elate Staffing Solutions Ltd.",
-    result: "22 placements in 55 days",
+    description: "Elevating recruitment efficiency through sales systems",
     href: "/casestudies?case=elate-staffing",
   },
   {
     issue: "Issue 03",
-    title: "Scaling Success with Precision",
+    slug: "vention",
+    category: "Manufacturing Automation",
+    stat: "+$85K",
+    statLabel: "in additional revenue, one quarter",
     client: "Vention",
-    result: "+$85K in additional revenue in one quarter",
+    description: "Scaling success with precision",
     href: "/casestudies?case=vention",
   },
   {
     issue: "Issue 04",
-    title: "Transforming Skepticism into Success",
+    slug: "crawford-thomas",
+    category: "Recruitment",
+    stat: "$100K+",
+    statLabel: "in new revenue within one quarter",
     client: "Crawford Thomas Recruiting",
-    result: "+$100K in additional revenue, 39 new placements",
+    description: "Transforming skepticism into success",
     href: "/casestudies?case=crawford-thomas",
+  },
+  {
+    issue: "Issue 05",
+    slug: "regent-peak",
+    category: "Wealth Management",
+    stat: "6",
+    statLabel: "qualified introductions in 45 days",
+    client: "Regent Peak Wealth Advisors",
+    description: "Opening qualified introductions with precision",
+    href: "/casestudies?case=regent-peak",
+  },
+  {
+    issue: "Issue 06",
+    slug: "connect-group",
+    category: "AI Recruitment",
+    stat: "+$105K",
+    statLabel: "in additional revenue, one quarter",
+    client: "Connect Group",
+    description: "Scaling AI talent placements with advanced sales systems",
+    href: "/casestudies?case=connect-group",
   },
 ];
 
@@ -45,7 +78,7 @@ export default function Home() {
           <div className="max-w-4xl">
             <div className="mb-10">
               <span className="text-xs font-mono tracking-widest text-navy-600 uppercase border border-navy-600/30 px-3 py-1.5">
-                RESEARCH & INTRODUCTIONS
+                OPTIVOUS · RESEARCH &amp; INTRODUCTIONS
               </span>
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15] mb-10 max-w-3xl">
@@ -87,6 +120,36 @@ export default function Home() {
                 <div className="font-serif text-4xl lg:text-5xl font-bold text-navy-600">$5M+</div>
                 <div className="text-xs text-stone-600 mt-3 uppercase tracking-widest">Client Revenue Enabled</div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Work */}
+        <div id="work" className="py-16 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-xs font-mono tracking-widest text-navy-700 uppercase mb-10">Recent Work</p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-200 border border-stone-200">
+              {recentWork.map((item) => (
+                <Link
+                  key={item.issue}
+                  href={item.href}
+                  className="block p-8 bg-ivory hover:bg-stone-100/40 transition-colors group"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-8 flex-wrap gap-y-2">
+                    <ClientLogo slug={item.slug} name={item.client} />
+                    <span className="text-xs font-mono text-navy-600 border border-navy-600/30 px-2 py-0.5 tracking-widest uppercase">
+                      {item.category}
+                    </span>
+                  </div>
+                  <div className="font-serif text-3xl md:text-4xl font-bold text-navy-600 mb-2">
+                    {item.stat}
+                  </div>
+                  <p className="text-sm text-stone-600 font-mono leading-relaxed">
+                    {item.statLabel} — {item.description}
+                  </p>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -220,32 +283,6 @@ export default function Home() {
               <p className="text-center text-stone-600 font-mono text-xs leading-relaxed uppercase tracking-widest">
                 The fundamental shift — Banks don&apos;t search for capital, they attract and route it. World-class firms don&apos;t search for clients. Their clients route through them.
               </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent Work */}
-        <div id="work" className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-mono tracking-widest text-navy-700 uppercase mb-10">Recent Work</p>
-
-              <div>
-                {recentWork.map((item) => (
-                  <Link
-                    key={item.issue}
-                    href={item.href}
-                    className="block py-5 border-b border-stone-100 group"
-                  >
-                    <div className="text-[17px] text-stone-800 group-hover:text-ink transition-colors font-serif">
-                      {item.title}
-                    </div>
-                    <div className="text-sm text-stone-600 font-mono mt-1">
-                      {item.client} — {item.result}
-                    </div>
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         </div>

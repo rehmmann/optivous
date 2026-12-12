@@ -11,7 +11,7 @@ export default function Navbar() {
             src={optivousLogo}
             alt="Optivous"
             priority
-            className="h-6 w-auto"
+            className="h-9 w-auto"
           />
         </Link>
         <p className="ml-auto text-xs font-mono text-stone-600 uppercase tracking-widest truncate">
